@@ -22,7 +22,7 @@ jobs:
     env:
       DEVELOPER_DIR: /Applications/Xcode_${{ matrix.version }}.app/Contents/Developer
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
       - name: Print Xcode & Swift Version
         run: |
           xcodebuild -version
@@ -58,19 +58,19 @@ jobs:
             "${coverage_objects[@]}" > macos-coverage.lcov
       - name: Upload macOS coverage to Codecov
         if: ${{ matrix.target == 'macOS' }}
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: macos-coverage.lcov
           disable_search: true
       - name: Upload coverage reports to Codecov
         if: ${{ matrix.target == 'iOS' }}
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
       - name: Upload test results to Codecov
         if: ${{ matrix.target == 'iOS' && !cancelled() }}
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           report_type: test_results
